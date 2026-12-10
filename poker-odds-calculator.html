@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poker odds calculator: outs to probability · HoldemStudy</title>
+<meta name="description" content="Turn any number of outs into the exact chance of hitting on the turn, the river, or by the river, next to the rule of 4 and 2 and a table of common draws.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://holdemstudy.com/poker-odds-calculator">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HoldemStudy">
+<meta property="og:title" content="Poker odds calculator: outs to probability">
+<meta property="og:description" content="Turn any number of outs into the exact chance of hitting on the turn, the river, or by the river, next to the rule of 4 and 2 and a table of common draws.">
+<meta property="og:url" content="https://holdemstudy.com/poker-odds-calculator">
+<meta property="og:image" content="/static/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="HoldemStudy, a no-limit Texas hold'em trainer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Poker odds calculator: outs to probability">
+<meta name="twitter:description" content="Turn any number of outs into the exact chance of hitting on the turn, the river, or by the river, next to the rule of 4 and 2 and a table of common draws.">
+<meta name="twitter:image" content="/static/og.png">
+<meta name="twitter:image:alt" content="HoldemStudy, a no-limit Texas hold'em trainer">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1310" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;650;700;800&display=swap" media="print" onload="this.media='all';this.onload=null">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;650;700;800&display=swap"></noscript>
+<script>(function(){try{var t=localStorage.getItem("osCourseTheme");
+if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="stylesheet" href="/static/tools.css?v=0">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Poker odds calculator", "url": "https://holdemstudy.com/poker-odds-calculator", "description": "Outs to the exact probability of hitting on the turn, the river, and by the river, next to the rule of 4 and 2 and a table of common draws.", "applicationCategory": "GameApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "publisher": {"@type": "Organization", "name": "HoldemStudy", "url": "https://holdemstudy.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "HoldemStudy", "item": "https://holdemstudy.com/"}, {"@type": "ListItem", "position": 2, "name": "Poker odds calculator", "item": "https://holdemstudy.com/poker-odds-calculator"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is an out?", "acceptedAnswer": {"@type": "Answer", "text": "A card still in the deck that turns a hand into the best hand at showdown, as the reader counts it. A flush draw with four cards of a suit has nine outs: 13 cards of that suit, minus the four already held or on the board."}}, {"@type": "Question", "name": "What is the rule of 4 and 2?", "acceptedAnswer": {"@type": "Answer", "text": "A shortcut for the exact maths above: multiply outs by 4 on the flop for the chance of hitting by the river, or by 2 on the turn for the chance of hitting the river. It is close for small numbers of outs and increasingly optimistic above about 12, because the real relationship is not perfectly straight-line."}}, {"@type": "Question", "name": "Why are the turn and river percentages different from the combined figure?", "acceptedAnswer": {"@type": "Answer", "text": "The turn figure is the chance of hitting on the very next card. The by-the-river figure is the chance of hitting on either of the two cards still to come, which is higher, not the two figures added together (that would double-count hitting on both)."}}, {"@type": "Question", "name": "Does this calculator know my opponent's cards?", "acceptedAnswer": {"@type": "Answer", "text": "No. It counts outs against the 47 (or 46, on the turn) cards nobody has shown, the same convention every published outs table uses. Working out equity against a specific hand or range is what the equity calculator is for."}}]}]</script>
+</head>
+<body data-tool="poker-odds-calculator">
+<header class="sitehead">
+  <div class="in">
+    <a href="/" class="brand">Holdem<span>Study</span></a>
+    <nav class="headnav" aria-label="Site">
+      <a class="hlink" href="/holdem-starting-hands">Starting hands</a>
+      <a class="hlink" href="/holdem-preflop-ranges">Preflop ranges</a>
+      <a class="hlink" href="/holdem-equity-calculator">Equity calculator</a>
+      <div class="hdrop"><button type="button" class="hlink" aria-haspopup="true" aria-expanded="false" aria-current="page">More tools</button><div class="hmenu" role="menu"><a href="/poker-odds-calculator" aria-current="page">Poker odds calculator</a><a href="/pot-odds-calculator">Pot odds calculator</a><a href="/poker-variance-calculator">Variance calculator</a><a href="/icm-calculator">ICM calculator</a><a href="/poker-hand-rankings">Hand rankings</a></div></div>
+      <a class="hlink solid" href="/">Open the trainer</a>
+      <button id="theme-toggle" type="button" aria-label="Switch between light and dark" title="Light or dark">&#9789;</button>
+    </nav>
+  </div>
+</header>
+<main>
+
+<p class="crumb"><a href="/">HoldemStudy</a> &middot; Tools</p>
+<h1>Poker odds calculator: outs to probability</h1>
+<p class="lede">Type a number of outs and this works out the exact chance of hitting
+on the turn, on the river, and by the river, next to the rule of 4 and 2 shortcut and a
+table of the draws that come up most often.</p>
+
+<section class="tool" id="calc" aria-labelledby="calc-h">
+  <h2 class="toolh" id="calc-h">Outs calculator</h2>
+  <p class="toolsub">How many outs, and how many cards are still to come?</p>
+  <form id="oc-form" class="row">
+    <div style="flex:1 1 160px;min-width:0">
+      <label for="oc-outs" class="note" style="display:block;margin-bottom:5px">Outs</label>
+      <input id="oc-outs" type="number" inputmode="numeric" min="0" max="47" value="9" class="numfield">
+    </div>
+    <div style="flex:1 1 220px;min-width:0">
+      <label for="oc-street" class="note" style="display:block;margin-bottom:5px">Cards still to come</label>
+      <select id="oc-street" class="numfield">
+        <option value="2" selected>Two (on the flop)</option>
+        <option value="1">One (on the turn)</option>
+      </select>
+    </div>
+  </form>
+  <div class="result" id="oc-result" aria-live="polite"><div class="nums"><div><b>19.1%</b><span>chance on the turn</span></div><div><b>19.6%</b><span>chance on the river, if the turn misses</span></div><div><b>35.0%</b><span>chance by the river</span></div><div><b>36%</b><span>rule of 4 estimate</span></div></div><p class="fine">47 cards unseen: 52, less your two hole cards and the three-card flop.</p></div>
+
+  <p class="toolsub" style="margin-top:18px">Comparing against the pot: pot before the bet, and the bet</p>
+  <form id="oc-pf" class="row">
+    <input id="oc-pot" type="number" inputmode="decimal" min="0" placeholder="Pot, e.g. 60" class="numfield">
+    <input id="oc-bet" type="number" inputmode="decimal" min="0" placeholder="Bet facing you, e.g. 20" class="numfield">
+  </form>
+  <div class="result" id="oc-pot-result" aria-live="polite"></div>
+  <noscript><p class="note">The calculator needs JavaScript. The example above, 9 outs
+  with two cards to come, was computed by it.</p></noscript>
+</section>
+
+<h2>How outs and probability relate</h2>
+<p>With two cards still to come and nobody's hand but your own known, 47
+cards are unseen. An out arrives on the very next card with probability outs / 47. If it misses,
+one fewer card is unseen for the river, so the chance of hitting there instead is outs / 46. The
+chance of hitting on <b>either</b> card is not those two added together (that double-counts
+hitting on both); it is exactly one minus the chance of missing both, which is a hand of two
+unseen cards: <code>1 - C(47-outs, 2) / C(47, 2)</code>. With one card to come, on the turn, there
+are 46 unseen cards and the river is simply outs / 46, exactly.</p>
+
+<h2>The rule of 4 and 2</h2>
+<p>Multiplying outs by 4 (two cards to come) or by 2 (one card to come) is a fast estimate of the
+exact figure above, close for small numbers of outs and increasingly generous as outs climb,
+because it is a straight line standing in for a curve. A flush draw's 9 outs give 36% by the rule
+and 35.0% exactly, half a point out; a combo draw's
+15 outs give 60% by the rule against 54.1% exactly, over
+five points optimistic. Treat the rule as a quick check at the table and the table above it as the
+number to trust.</p>
+
+<h2>Common draws</h2>
+<p>Every row below runs through the same exact maths as the calculator, for the draws that come up
+most often. <b>By the river</b> is the figure worth remembering; the rule of 4 beside it shows how
+close the shortcut lands.</p>
+<div class="tablewrap"><table class="data"><thead><tr>
+<th>Draw</th><th class="num">Outs</th><th class="num">Turn</th><th class="num">River</th>
+<th class="num">By the river</th><th class="num">Rule of 4</th>
+</tr></thead><tbody><tr><td>Gutshot straight draw<span class="lab">one rank fills an inside straight</span></td><td class="num">4</td><td class="num">8.5%</td><td class="num">8.7%</td><td class="num"><b>16.5%</b></td><td class="num">16%</td></tr><tr><td>One overcard<span class="lab">any of the 3 remaining cards of one higher rank</span></td><td class="num">3</td><td class="num">6.4%</td><td class="num">6.5%</td><td class="num"><b>12.5%</b></td><td class="num">12%</td></tr><tr><td>Two overcards<span class="lab">either of two higher ranks pairs up</span></td><td class="num">6</td><td class="num">12.8%</td><td class="num">13.0%</td><td class="num"><b>24.1%</b></td><td class="num">24%</td></tr><tr><td>Top pair to two pair or trips<span class="lab">3 cards pair the kicker, 2 more trip the pair</span></td><td class="num">5</td><td class="num">10.6%</td><td class="num">10.9%</td><td class="num"><b>20.4%</b></td><td class="num">20%</td></tr><tr><td>Open-ended straight draw<span class="lab">either end of four in a row completes it</span></td><td class="num">8</td><td class="num">17.0%</td><td class="num">17.4%</td><td class="num"><b>31.5%</b></td><td class="num">32%</td></tr><tr><td>Flush draw<span class="lab">any of the 9 remaining cards of the suit</span></td><td class="num">9</td><td class="num">19.1%</td><td class="num">19.6%</td><td class="num"><b>35.0%</b></td><td class="num">36%</td></tr><tr><td>Open-ended straight draw and a flush draw<span class="lab">the straight outs plus the flush outs, less the two that are both</span></td><td class="num">15</td><td class="num">31.9%</td><td class="num">32.6%</td><td class="num"><b>54.1%</b></td><td class="num">60%</td></tr><tr><td>Gutshot and a flush draw<span class="lab">the inside straight outs plus the flush outs, less the one that is both</span></td><td class="num">12</td><td class="num">25.5%</td><td class="num">26.1%</td><td class="num"><b>45.0%</b></td><td class="num">48%</td></tr><tr><td>Two pair to a full house or better<span class="lab">either paired rank trips up</span></td><td class="num">4</td><td class="num">8.5%</td><td class="num">8.7%</td><td class="num"><b>16.5%</b></td><td class="num">16%</td></tr><tr><td>Set to a full house or better<span class="lab">the board pairs, or the last card of the set arrives</span></td><td class="num">10</td><td class="num">21.3%</td><td class="num">21.7%</td><td class="num"><b>38.4%</b></td><td class="num">40%</td></tr></tbody></table></div>
+
+<h2>Weighing it against the pot</h2>
+<p>Knowing the chance of hitting only answers half the question: the other half is what a call
+costs. The pot-odds row in the calculator above answers it the same way the
+<a href="/pot-odds-calculator">pot odds calculator</a> does: a call risking `bet` to win a pot of
+`pot` plus that bet needs to win at least <code>bet / (pot + 2 x bet)</code> of the time to break
+even, so it can be set beside the outs figure directly. Set it beside the right one: a call on the
+flop buys the turn card only, because the bettor can bet again before the river, so the figure to
+compare is the chance on the turn, not the chance by the river. The by-the-river figure is the
+price only when the call puts you all in. A draw that hits more often than the pot requires on
+the card the call buys is a profitable call by itself, before counting anything won on a later
+street.</p>
+
+<section class="faq"><h2>Questions</h2><h3>What is an out?</h3><p>A card still in the deck that turns a hand into the best hand at showdown, as the reader counts it. A flush draw with four cards of a suit has nine outs: 13 cards of that suit, minus the four already held or on the board.</p><h3>What is the rule of 4 and 2?</h3><p>A shortcut for the exact maths above: multiply outs by 4 on the flop for the chance of hitting by the river, or by 2 on the turn for the chance of hitting the river. It is close for small numbers of outs and increasingly optimistic above about 12, because the real relationship is not perfectly straight-line.</p><h3>Why are the turn and river percentages different from the combined figure?</h3><p>The turn figure is the chance of hitting on the very next card. The by-the-river figure is the chance of hitting on either of the two cards still to come, which is higher, not the two figures added together (that would double-count hitting on both).</p><h3>Does this calculator know my opponent&#x27;s cards?</h3><p>No. It counts outs against the 47 (or 46, on the turn) cards nobody has shown, the same convention every published outs table uses. Working out equity against a specific hand or range is what the <a href="/holdem-equity-calculator">equity calculator</a> is for.</p></section>
+
+<p class="next">Next: work out exactly what a call needs on the <a href="/pot-odds-calculator">pot
+odds calculator</a>, see every one of the ten hand categories on
+<a href="/poker-hand-rankings">poker hand rankings</a>, or play the spot out against the bots in
+the <a href="/course">trainer</a>, which counts outs from the cards in front of you, not just the
+number.</p>
+
+</main>
+<footer class="sitefoot"><div class="in">
+  <!-- The real pages only. This footer used to list the Omaha tool pages,
+       the PLO course and the training guide, which are the pages whose
+       entrances are deliberately hidden while their content is Omaha: a
+       hidden entrance with a live footer link is not hidden. -->
+  <a href="/">Hold'em trainer</a> &middot;
+  <a href="/course">Play against the bots</a> &middot;
+  <a href="/course">Trainer</a> &middot;
+  <a href="/holdem-starting-hands">Hold'em starting hands</a> &middot;
+  <a href="/holdem-preflop-ranges">Hold'em preflop ranges</a> &middot;
+  <a href="/holdem-equity-calculator">Hold'em equity calculator</a> &middot;
+  <a href="/poker-odds-calculator">Poker odds calculator</a> &middot;
+  <a href="/pot-odds-calculator">Pot odds calculator</a> &middot;
+  <a href="/poker-variance-calculator">Poker variance calculator</a> &middot;
+  <a href="/icm-calculator">ICM calculator</a> &middot;
+  <a href="/poker-hand-rankings">Poker hand rankings</a> &middot;
+  <a href="/support">Support</a> &middot;
+  <a href="/terms">Terms</a> &middot;
+  <a href="/privacy">Privacy</a>
+</div></footer>
+<script src="/static/equity-local.js"></script>
+<script src="/static/tools.js?v=0" defer></script>
+<script defer src="/static/monetise.js"></script>
+</body>
+</html>

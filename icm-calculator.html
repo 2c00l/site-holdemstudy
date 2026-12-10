@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ICM calculator: stacks and payouts to $EV · HoldemStudy</title>
+<meta name="description" content="Chip stacks and payouts into each player&#x27;s exact $EV under the independent chip model (Malmuth-Harville), exact for up to about nine players.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://holdemstudy.com/icm-calculator">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HoldemStudy">
+<meta property="og:title" content="ICM calculator: stacks and payouts to $EV">
+<meta property="og:description" content="Chip stacks and payouts into each player&#x27;s exact $EV under the independent chip model (Malmuth-Harville), exact for up to about nine players.">
+<meta property="og:url" content="https://holdemstudy.com/icm-calculator">
+<meta property="og:image" content="/static/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="HoldemStudy, a no-limit Texas hold'em trainer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ICM calculator: stacks and payouts to $EV">
+<meta name="twitter:description" content="Chip stacks and payouts into each player&#x27;s exact $EV under the independent chip model (Malmuth-Harville), exact for up to about nine players.">
+<meta name="twitter:image" content="/static/og.png">
+<meta name="twitter:image:alt" content="HoldemStudy, a no-limit Texas hold'em trainer">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1310" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;650;700;800&display=swap" media="print" onload="this.media='all';this.onload=null">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;650;700;800&display=swap"></noscript>
+<script>(function(){try{var t=localStorage.getItem("osCourseTheme");
+if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="stylesheet" href="/static/tools.css?v=0">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "ICM calculator", "url": "https://holdemstudy.com/icm-calculator", "description": "Chip stacks and payouts into each player's exact tournament $EV under the independent chip model.", "applicationCategory": "GameApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "publisher": {"@type": "Organization", "name": "HoldemStudy", "url": "https://holdemstudy.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "HoldemStudy", "item": "https://holdemstudy.com/"}, {"@type": "ListItem", "position": 2, "name": "ICM calculator", "item": "https://holdemstudy.com/icm-calculator"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the independent chip model?", "acceptedAnswer": {"@type": "Answer", "text": "A way to turn tournament chip stacks into real money equity before the tournament is over, on the assumption that a player's chance of finishing in any given place is proportional to their share of the chips still in play at that point. It is called independent because it only looks at stack sizes, not skill, position or anything about how the chips got there."}}, {"@type": "Question", "name": "Why is it called Malmuth-Harville?", "acceptedAnswer": {"@type": "Answer", "text": "Harville's 1973 paper worked out the same recursive method for horse race finishing order from win probabilities; Mason Malmuth applied it to poker tournament payouts. This calculator is that recursion, run exactly rather than simulated."}}, {"@type": "Question", "name": "How many players can it handle?", "acceptedAnswer": {"@type": "Answer", "text": "It is exact for any number, but the work roughly doubles with every extra player since it has to consider every finishing order; nine players with every place paid is the practical ceiling before it is noticeably slow, not a hard limit in the maths."}}, {"@type": "Question", "name": "Why is a big stack's $EV less than its chip share of the prize pool?", "acceptedAnswer": {"@type": "Answer", "text": "Because finishing in the money is worth relatively more to a short stack than a chip count alone suggests: min-cashing locks in a payout a short stack might not otherwise reach, while a big stack's extra chips mostly raise its chance of a first place it already had a good shot at. The effect is often called ICM pressure."}}]}]</script>
+</head>
+<body data-tool="icm-calculator">
+<header class="sitehead">
+  <div class="in">
+    <a href="/" class="brand">Holdem<span>Study</span></a>
+    <nav class="headnav" aria-label="Site">
+      <a class="hlink" href="/holdem-starting-hands">Starting hands</a>
+      <a class="hlink" href="/holdem-preflop-ranges">Preflop ranges</a>
+      <a class="hlink" href="/holdem-equity-calculator">Equity calculator</a>
+      <div class="hdrop"><button type="button" class="hlink" aria-haspopup="true" aria-expanded="false" aria-current="page">More tools</button><div class="hmenu" role="menu"><a href="/poker-odds-calculator">Poker odds calculator</a><a href="/pot-odds-calculator">Pot odds calculator</a><a href="/poker-variance-calculator">Variance calculator</a><a href="/icm-calculator" aria-current="page">ICM calculator</a><a href="/poker-hand-rankings">Hand rankings</a></div></div>
+      <a class="hlink solid" href="/">Open the trainer</a>
+      <button id="theme-toggle" type="button" aria-label="Switch between light and dark" title="Light or dark">&#9789;</button>
+    </nav>
+  </div>
+</header>
+<main>
+
+<p class="crumb"><a href="/">HoldemStudy</a> &middot; Tools</p>
+<h1>ICM calculator</h1>
+<p class="lede">Chip stacks and payouts into each player's exact tournament $EV under the
+independent chip model, the standard way to price a stack before the tournament is over.</p>
+
+<section class="tool" id="calc" aria-labelledby="calc-h">
+  <h2 class="toolh" id="calc-h">ICM calculator</h2>
+  <p class="toolsub">Add a row per player and per paid place, then calculate.</p>
+  <div class="icmcols">
+    <div>
+      <div class="ptitle"><span>Stacks</span></div>
+      <div id="icm-players"></div>
+      <button type="button" class="ghost" id="icm-add-player">Add a player</button>
+    </div>
+    <div>
+      <div class="ptitle"><span>Payouts</span></div>
+      <div id="icm-payouts"></div>
+      <button type="button" class="ghost" id="icm-add-payout">Add a place</button>
+    </div>
+  </div>
+  <div class="row" style="margin-top:12px">
+    <button class="btn" type="button" id="icm-go">Calculate</button>
+    <button type="button" class="ghost" id="icm-clear">Reset to the example</button>
+  </div>
+  <div class="result" id="icm-result" aria-live="polite"><div class="tablewrap"><table class="data"><thead><tr><th>Player</th><th class="num">Stack</th><th class="num">Chip share</th><th class="num">$EV (ICM)</th></tr></thead><tbody><tr><td>Player 1</td><td class="num">5000</td><td class="num">50.0%</td><td class="num"><b>$38.39</b></td></tr><tr><td>Player 2</td><td class="num">3000</td><td class="num">30.0%</td><td class="num"><b>$32.75</b></td></tr><tr><td>Player 3</td><td class="num">2000</td><td class="num">20.0%</td><td class="num"><b>$28.86</b></td></tr></tbody></table></div><p class="fine">Total prize pool: $100. Total $EV: $100.00.</p></div>
+  <noscript><p class="note">The calculator needs JavaScript. The example above, three stacks
+  against a 50/30/20 payout, was computed by it.</p></noscript>
+</section>
+
+<h2>How it is computed</h2>
+<p>The chance a stack finishes first is simply its share of all the chips. The chance it finishes
+second is the chance someone else finishes first, times the chance the stack in question finishes
+first among everyone left once that stack is removed, added up over every player who could take
+first. Every lower place is the same idea one layer deeper: a genuine recursion, not an
+approximation, and every payout place multiplies in the actual place money. It is exact because
+every one of those conditional chances is exact, all the way down.</p>
+
+<h2>Worked example</h2>
+<p>Three stacks of 5,000, 3,000 and
+2,000 chips (10,000 total) against a
+50/30/20 payout of a $100
+prize pool: the chip leader's 50% chip share is worth
+<b>$38.39</b>, not $50.00. The three equities add back up
+to exactly $100, because somebody has to finish in each paid place.</p>
+
+<section class="faq"><h2>Questions</h2><h3>What is the independent chip model?</h3><p>A way to turn tournament chip stacks into real money equity before the tournament is over, on the assumption that a player's chance of finishing in any given place is proportional to their share of the chips still in play at that point. It is called independent because it only looks at stack sizes, not skill, position or anything about how the chips got there.</p><h3>Why is it called Malmuth-Harville?</h3><p>Harville's 1973 paper worked out the same recursive method for horse race finishing order from win probabilities; Mason Malmuth applied it to poker tournament payouts. This calculator is that recursion, run exactly rather than simulated.</p><h3>How many players can it handle?</h3><p>It is exact for any number, but the work roughly doubles with every extra player since it has to consider every finishing order; nine players with every place paid is the practical ceiling before it is noticeably slow, not a hard limit in the maths.</p><h3>Why is a big stack&#x27;s $EV less than its chip share of the prize pool?</h3><p>Because finishing in the money is worth relatively more to a short stack than a chip count alone suggests: min-cashing locks in a payout a short stack might not otherwise reach, while a big stack's extra chips mostly raise its chance of a first place it already had a good shot at. The effect is often called ICM pressure.</p></section>
+
+<p class="next">Next: work out what a shove or a call needs on the
+<a href="/pot-odds-calculator">pot odds calculator</a>, check a bankroll's swings on the
+<a href="/poker-variance-calculator">variance calculator</a>, or take a spot to the
+<a href="/course">trainer</a>.</p>
+
+</main>
+<footer class="sitefoot"><div class="in">
+  <!-- The real pages only. This footer used to list the Omaha tool pages,
+       the PLO course and the training guide, which are the pages whose
+       entrances are deliberately hidden while their content is Omaha: a
+       hidden entrance with a live footer link is not hidden. -->
+  <a href="/">Hold'em trainer</a> &middot;
+  <a href="/course">Play against the bots</a> &middot;
+  <a href="/course">Trainer</a> &middot;
+  <a href="/holdem-starting-hands">Hold'em starting hands</a> &middot;
+  <a href="/holdem-preflop-ranges">Hold'em preflop ranges</a> &middot;
+  <a href="/holdem-equity-calculator">Hold'em equity calculator</a> &middot;
+  <a href="/poker-odds-calculator">Poker odds calculator</a> &middot;
+  <a href="/pot-odds-calculator">Pot odds calculator</a> &middot;
+  <a href="/poker-variance-calculator">Poker variance calculator</a> &middot;
+  <a href="/icm-calculator">ICM calculator</a> &middot;
+  <a href="/poker-hand-rankings">Poker hand rankings</a> &middot;
+  <a href="/support">Support</a> &middot;
+  <a href="/terms">Terms</a> &middot;
+  <a href="/privacy">Privacy</a>
+</div></footer>
+<script src="/static/equity-local.js"></script>
+<script src="/static/tools.js?v=0" defer></script>
+<script defer src="/static/monetise.js"></script>
+</body>
+</html>

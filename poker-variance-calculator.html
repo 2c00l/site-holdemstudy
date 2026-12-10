@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poker variance calculator: bankroll swings · HoldemStudy</title>
+<meta name="description" content="Win rate and standard deviation in bb/100 into the expected result, 70% and 95% ranges, the chance of a loss, a downswing, and risk of ruin.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://holdemstudy.com/poker-variance-calculator">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HoldemStudy">
+<meta property="og:title" content="Poker variance calculator: bankroll swings">
+<meta property="og:description" content="Win rate and standard deviation in bb/100 into the expected result, 70% and 95% ranges, the chance of a loss, a downswing, and risk of ruin.">
+<meta property="og:url" content="https://holdemstudy.com/poker-variance-calculator">
+<meta property="og:image" content="/static/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="HoldemStudy, a no-limit Texas hold'em trainer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Poker variance calculator: bankroll swings">
+<meta name="twitter:description" content="Win rate and standard deviation in bb/100 into the expected result, 70% and 95% ranges, the chance of a loss, a downswing, and risk of ruin.">
+<meta name="twitter:image" content="/static/og.png">
+<meta name="twitter:image:alt" content="HoldemStudy, a no-limit Texas hold'em trainer">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1310" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;650;700;800&display=swap" media="print" onload="this.media='all';this.onload=null">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;650;700;800&display=swap"></noscript>
+<script>(function(){try{var t=localStorage.getItem("osCourseTheme");
+if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="stylesheet" href="/static/tools.css?v=0">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Poker variance calculator", "url": "https://holdemstudy.com/poker-variance-calculator", "description": "Win rate and standard deviation in bb/100 into the expected result, confidence ranges, chance of a loss, downswings and risk of ruin.", "applicationCategory": "GameApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "publisher": {"@type": "Organization", "name": "HoldemStudy", "url": "https://holdemstudy.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "HoldemStudy", "item": "https://holdemstudy.com/"}, {"@type": "ListItem", "position": 2, "name": "Poker variance calculator", "item": "https://holdemstudy.com/poker-variance-calculator"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why bb/100 and not $ or %?", "acceptedAnswer": {"@type": "Answer", "text": "Big blinds per 100 hands scales with stake and table size the way a real bankroll does: a 5bb/100 winner earns the same number of buy-ins per hour whether the stakes are $0.25/$0.50 or $5/$10, which a dollar or percentage figure does not."}}, {"@type": "Question", "name": "Where do these formulas come from?", "acceptedAnswer": {"@type": "Answer", "text": "The mean and standard deviation over a sample scale from the bb/100 figures the way any sum of many similar hands does (linearly, and by the square root of the number of hands). The chance of a loss and the confidence bands treat that sum as approximately normal, the standard assumption behind every bb/100 bankroll tool. Risk of ruin uses the diffusion approximation from Bill Chen and Jerrod Ankenman's \"The Mathematics of Poker\": exp(-2 x win rate x bankroll / variance)."}}, {"@type": "Question", "name": "Is a downswing of X buy-ins the same as risk of ruin?", "acceptedAnswer": {"@type": "Answer", "text": "The calculator uses the same formula for both: risk of ruin is the chance of ever falling your whole stated bankroll below where you start, and the downswing figure is the chance of ever falling a smaller amount below where you start. Neither is the chance of a drop of that size from some later high: over a long enough run a winning player meets a downswing of any given size sooner or later, so that chance heads towards certainty and cannot be read off this formula."}}, {"@type": "Question", "name": "Does real poker actually follow a normal distribution?", "acceptedAnswer": {"@type": "Answer", "text": "Not exactly. Real results are more likely to show extreme swings than a normal curve predicts (a big tournament score or a terrible session both happen a little more often than the model expects), so treat every figure here as a useful approximation over a large sample, not a guarantee."}}]}]</script>
+</head>
+<body data-tool="poker-variance-calculator">
+<header class="sitehead">
+  <div class="in">
+    <a href="/" class="brand">Holdem<span>Study</span></a>
+    <nav class="headnav" aria-label="Site">
+      <a class="hlink" href="/holdem-starting-hands">Starting hands</a>
+      <a class="hlink" href="/holdem-preflop-ranges">Preflop ranges</a>
+      <a class="hlink" href="/holdem-equity-calculator">Equity calculator</a>
+      <div class="hdrop"><button type="button" class="hlink" aria-haspopup="true" aria-expanded="false" aria-current="page">More tools</button><div class="hmenu" role="menu"><a href="/poker-odds-calculator">Poker odds calculator</a><a href="/pot-odds-calculator">Pot odds calculator</a><a href="/poker-variance-calculator" aria-current="page">Variance calculator</a><a href="/icm-calculator">ICM calculator</a><a href="/poker-hand-rankings">Hand rankings</a></div></div>
+      <a class="hlink solid" href="/">Open the trainer</a>
+      <button id="theme-toggle" type="button" aria-label="Switch between light and dark" title="Light or dark">&#9789;</button>
+    </nav>
+  </div>
+</header>
+<main>
+
+<p class="crumb"><a href="/">HoldemStudy</a> &middot; Tools</p>
+<h1>Poker variance calculator</h1>
+<p class="lede">Win rate and standard deviation, both in big blinds per 100 hands, into the
+expected result over a sample, how wide the 70% and 95% ranges around it are, the chance of
+finishing behind, and risk of ruin.</p>
+
+<section class="tool" id="calc" aria-labelledby="calc-h">
+  <h2 class="toolh" id="calc-h">Variance calculator</h2>
+  <p class="toolsub">Win rate and standard deviation in bb/100, a sample size, and a bankroll.</p>
+  <form id="vc-form" class="row">
+    <div style="flex:1 1 150px"><label class="note" for="vc-winrate">Win rate, bb/100</label>
+      <input id="vc-winrate" type="number" inputmode="decimal" step="any" value="5" class="numfield"></div>
+    <div style="flex:1 1 150px"><label class="note" for="vc-stdev">Std. deviation, bb/100</label>
+      <input id="vc-stdev" type="number" inputmode="decimal" step="any" min="0" value="100" class="numfield"></div>
+    <div style="flex:1 1 150px"><label class="note" for="vc-hands">Hands</label>
+      <input id="vc-hands" type="number" inputmode="numeric" min="1" value="50000" class="numfield"></div>
+  </form>
+  <form id="vc-bankroll-form" class="row" style="margin-top:8px">
+    <div style="flex:1 1 150px"><label class="note" for="vc-bankroll">Bankroll, buy-ins</label>
+      <input id="vc-bankroll" type="number" inputmode="decimal" step="any" min="0" value="20" class="numfield"></div>
+    <div style="flex:1 1 150px"><label class="note" for="vc-buyin">Buy-in, big blinds</label>
+      <input id="vc-buyin" type="number" inputmode="numeric" min="1" value="100" class="numfield"></div>
+    <div style="flex:1 1 150px"><label class="note" for="vc-downswing">Downswing, buy-ins</label>
+      <input id="vc-downswing" type="number" inputmode="decimal" step="any" min="0" value="5" class="numfield"></div>
+  </form>
+  <div class="result" id="vc-result" aria-live="polite"><div class="nums"><div><b>+2500 bb</b><span>expected result</span></div><div><b>2236 bb</b><span>standard deviation over the sample</span></div><div><b>13.2%</b><span>chance of finishing behind</span></div></div><p class="fine">70% of outcomes fall between +182 and +4818 bb. 95% fall between -1883 and +6883 bb.</p><p class="fine">Risk of ruin at the stated bankroll: <b>13.5%</b>. Chance of ever falling the stated downswing below where you start: <b>60.7%</b>.</p></div>
+  <div class="chartwrap"><canvas id="vc-canvas" width="680" height="220" role="img"
+    aria-label="Sample paths: cumulative result in big blinds over the hands entered, several
+    random simulations at the stated win rate and standard deviation"></canvas>
+    <p class="fine" id="vc-chart-note">30 simulated sessions at these settings, drawn to show the
+    spread, not a prediction of any one of them.</p></div>
+  <noscript><p class="note">The calculator needs JavaScript. The example above, 5bb/100 over
+  50,000 hands, was computed by it.</p></noscript>
+</section>
+
+<h2>The formulas, stated</h2>
+<p>Over a sample of <code>N</code> hands, results add up: the expected result is
+<code>win rate x (N / 100)</code>, in big blinds. The standard deviation grows more slowly, with
+the square root of the sample (variance is additive over independent hands, and standard
+deviation is the square root of variance): <code>stdev x sqrt(N / 100)</code>. Treating the total
+result as approximately normal (the central limit theorem, and the standard assumption behind
+every bb/100 tool) gives the 70% range as the mean plus or minus 1.0364 standard deviations and the
+95% range as the mean plus or minus 1.96, and the chance of finishing behind as the area of that
+normal curve below zero.</p>
+
+<h2>Risk of ruin</h2>
+<p>Risk of ruin here is the chance a bankroll of the stated size is ever lost in full, falling
+that whole amount below where you start, treating a long run of results as a random walk with a steady drift (the win
+rate) and a steady spread (the variance): <code>exp(-2 x win rate x bankroll / stdev&sup2;)</code>,
+with the win rate, standard deviation and bankroll all in the same units (bb/100 cancels its own
+hands term out of the formula, which is why the bankroll here is in plain big blinds). A 5bb/100
+winner running 100bb/100 standard deviation with 20 buy-ins (2,000bb) behind them shows a risk of
+ruin of <b>13.5%</b>; the same player at 10 buy-ins (1,000bb) shows
+<b>36.8%</b>. The same formula, applied to a smaller
+amount than the whole bankroll, gives the chance of ever falling that amount below where you
+start, which is what the downswing figure above reports. It is not the chance of a drop that size
+from a later high: a winning player who keeps playing meets one of those eventually.</p>
+
+<section class="faq"><h2>Questions</h2><h3>Why bb/100 and not $ or %?</h3><p>Big blinds per 100 hands scales with stake and table size the way a real bankroll does: a 5bb/100 winner earns the same number of buy-ins per hour whether the stakes are $0.25/$0.50 or $5/$10, which a dollar or percentage figure does not.</p><h3>Where do these formulas come from?</h3><p>The mean and standard deviation over a sample scale from the bb/100 figures the way any sum of many similar hands does (linearly, and by the square root of the number of hands). The chance of a loss and the confidence bands treat that sum as approximately normal, the standard assumption behind every bb/100 bankroll tool. Risk of ruin uses the diffusion approximation from Bill Chen and Jerrod Ankenman's "The Mathematics of Poker": exp(-2 x win rate x bankroll / variance).</p><h3>Is a downswing of X buy-ins the same as risk of ruin?</h3><p>The calculator uses the same formula for both: risk of ruin is the chance of ever falling your whole stated bankroll below where you start, and the downswing figure is the chance of ever falling a smaller amount below where you start. Neither is the chance of a drop of that size from some later high: over a long enough run a winning player meets a downswing of any given size sooner or later, so that chance heads towards certainty and cannot be read off this formula.</p><h3>Does real poker actually follow a normal distribution?</h3><p>Not exactly. Real results are more likely to show extreme swings than a normal curve predicts (a big tournament score or a terrible session both happen a little more often than the model expects), so treat every figure here as a useful approximation over a large sample, not a guarantee.</p></section>
+
+<p class="next">Next: check what a single decision needs on the
+<a href="/pot-odds-calculator">pot odds calculator</a>, look up a hand on
+<a href="/poker-hand-rankings">poker hand rankings</a>, or put the win rate to work in the
+<a href="/course">trainer</a>.</p>
+
+</main>
+<footer class="sitefoot"><div class="in">
+  <!-- The real pages only. This footer used to list the Omaha tool pages,
+       the PLO course and the training guide, which are the pages whose
+       entrances are deliberately hidden while their content is Omaha: a
+       hidden entrance with a live footer link is not hidden. -->
+  <a href="/">Hold'em trainer</a> &middot;
+  <a href="/course">Play against the bots</a> &middot;
+  <a href="/course">Trainer</a> &middot;
+  <a href="/holdem-starting-hands">Hold'em starting hands</a> &middot;
+  <a href="/holdem-preflop-ranges">Hold'em preflop ranges</a> &middot;
+  <a href="/holdem-equity-calculator">Hold'em equity calculator</a> &middot;
+  <a href="/poker-odds-calculator">Poker odds calculator</a> &middot;
+  <a href="/pot-odds-calculator">Pot odds calculator</a> &middot;
+  <a href="/poker-variance-calculator">Poker variance calculator</a> &middot;
+  <a href="/icm-calculator">ICM calculator</a> &middot;
+  <a href="/poker-hand-rankings">Poker hand rankings</a> &middot;
+  <a href="/support">Support</a> &middot;
+  <a href="/terms">Terms</a> &middot;
+  <a href="/privacy">Privacy</a>
+</div></footer>
+<script src="/static/equity-local.js"></script>
+<script src="/static/tools.js?v=0" defer></script>
+<script defer src="/static/monetise.js"></script>
+</body>
+</html>

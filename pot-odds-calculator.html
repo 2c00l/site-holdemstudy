@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pot odds calculator: equity, MDF and alpha · HoldemStudy</title>
+<meta name="description" content="Bet and pot into the equity a call needs, the minimum defence frequency, the bluff success rate needed to break even, and implied odds.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://holdemstudy.com/pot-odds-calculator">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HoldemStudy">
+<meta property="og:title" content="Pot odds calculator: equity, MDF and alpha">
+<meta property="og:description" content="Bet and pot into the equity a call needs, the minimum defence frequency, the bluff success rate needed to break even, and implied odds.">
+<meta property="og:url" content="https://holdemstudy.com/pot-odds-calculator">
+<meta property="og:image" content="/static/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="HoldemStudy, a no-limit Texas hold'em trainer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pot odds calculator: equity, MDF and alpha">
+<meta name="twitter:description" content="Bet and pot into the equity a call needs, the minimum defence frequency, the bluff success rate needed to break even, and implied odds.">
+<meta name="twitter:image" content="/static/og.png">
+<meta name="twitter:image:alt" content="HoldemStudy, a no-limit Texas hold'em trainer">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1310" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;650;700;800&display=swap" media="print" onload="this.media='all';this.onload=null">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;650;700;800&display=swap"></noscript>
+<script>(function(){try{var t=localStorage.getItem("osCourseTheme");
+if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="stylesheet" href="/static/tools.css?v=0">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Pot odds calculator", "url": "https://holdemstudy.com/pot-odds-calculator", "description": "Bet and pot into the equity a call needs, minimum defence frequency, bluff success rate and implied odds.", "applicationCategory": "GameApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "publisher": {"@type": "Organization", "name": "HoldemStudy", "url": "https://holdemstudy.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "HoldemStudy", "item": "https://holdemstudy.com/"}, {"@type": "ListItem", "position": 2, "name": "Pot odds calculator", "item": "https://holdemstudy.com/pot-odds-calculator"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What counts as the pot here?", "acceptedAnswer": {"@type": "Answer", "text": "The pot before the bet: what was already there when your opponent bet. The calculator adds the bet to it for you when it works out what a call is really risking to win."}}, {"@type": "Question", "name": "What is minimum defence frequency?", "acceptedAnswer": {"@type": "Answer", "text": "The share of a range that has to continue (call or raise) against a bet so that betting with nothing at all cannot show an automatic profit. It only depends on the bet size relative to the pot, never on the actual cards."}}, {"@type": "Question", "name": "What is alpha?", "acceptedAnswer": {"@type": "Answer", "text": "The fold rate a bluff needs to break even: bet divided by the pot plus the bet. It is the same two numbers as minimum defence frequency, looked at from the bettor's side (alpha + minimum defence frequency always add to 100%)."}}, {"@type": "Question", "name": "What are implied odds?", "acceptedAnswer": {"@type": "Answer", "text": "How much more, on average, a call needs to win later in the hand when a drawing hand not currently worth the price still hits often enough to pay for the streets still to come."}}]}]</script>
+</head>
+<body data-tool="pot-odds-calculator">
+<header class="sitehead">
+  <div class="in">
+    <a href="/" class="brand">Holdem<span>Study</span></a>
+    <nav class="headnav" aria-label="Site">
+      <a class="hlink" href="/holdem-starting-hands">Starting hands</a>
+      <a class="hlink" href="/holdem-preflop-ranges">Preflop ranges</a>
+      <a class="hlink" href="/holdem-equity-calculator">Equity calculator</a>
+      <div class="hdrop"><button type="button" class="hlink" aria-haspopup="true" aria-expanded="false" aria-current="page">More tools</button><div class="hmenu" role="menu"><a href="/poker-odds-calculator">Poker odds calculator</a><a href="/pot-odds-calculator" aria-current="page">Pot odds calculator</a><a href="/poker-variance-calculator">Variance calculator</a><a href="/icm-calculator">ICM calculator</a><a href="/poker-hand-rankings">Hand rankings</a></div></div>
+      <a class="hlink solid" href="/">Open the trainer</a>
+      <button id="theme-toggle" type="button" aria-label="Switch between light and dark" title="Light or dark">&#9789;</button>
+    </nav>
+  </div>
+</header>
+<main>
+
+<p class="crumb"><a href="/">HoldemStudy</a> &middot; Tools</p>
+<h1>Pot odds calculator</h1>
+<p class="lede">Pot and bet into the equity a call needs to break even, the minimum defence
+frequency a bet demands, the fold rate a bluff needs, and how much a drawing hand needs to make up
+later when the pot alone is not enough.</p>
+
+<section class="tool" id="calc" aria-labelledby="calc-h">
+  <h2 class="toolh" id="calc-h">Pot odds calculator</h2>
+  <p class="toolsub">Pot before the bet, and the size of the bet.</p>
+  <form id="po-form" class="row">
+    <input id="po-pot" type="number" inputmode="decimal" min="0" value="60" placeholder="Pot" class="numfield">
+    <input id="po-bet" type="number" inputmode="decimal" min="0.01" step="any" value="20" placeholder="Bet" class="numfield">
+  </form>
+  <div class="result" id="po-result" aria-live="polite"><div class="nums"><div><b>20.0%</b><span>equity needed to call</span></div><div><b>75.0%</b><span>minimum defence frequency</span></div><div><b>25.0%</b><span>bluff success needed (alpha)</span></div></div><p class="fine">Pot after the bet: $80. Amount to call: $20. Pot odds: 4.00 : 1.</p></div>
+
+  <p class="toolsub" style="margin-top:18px">Implied odds: your actual equity, if you know it</p>
+  <form id="po-implied-form" class="row">
+    <input id="po-equity" type="number" inputmode="decimal" min="0" max="100" step="any"
+           placeholder="Your equity, e.g. 20" class="numfield">
+    <span class="note">%</span>
+  </form>
+  <div class="result" id="po-implied-result" aria-live="polite"></div>
+  <noscript><p class="note">The calculator needs JavaScript. The example above, a $20 bet into a
+  $60 pot, was computed by it.</p></noscript>
+</section>
+
+<h2>Equity needed to call</h2>
+<p>Calling a bet of `bet` into a pot of `pot` risks `bet` to win `pot + bet` (the pot plus the bet
+you are calling) plus your own call, so the total in the middle once you call is
+<code>pot + 2 x bet</code>. Breaking even needs
+<code>equity = bet / (pot + 2 x bet)</code> of the time. A $20 bet into a $60 pot needs
+<b>20.0%</b> equity: risking $20 to win a $100 pot after the call.</p>
+
+<h2>Minimum defence frequency and alpha</h2>
+<p>Minimum defence frequency, <code>pot / (pot + bet)</code>, is how much of a range has to keep
+playing against a bet so a bet with zero equity cannot show an automatic profit against every
+holding that folds. The same $20-into-$60 bet needs <b>75.0%</b> defended. Alpha,
+<code>bet / (pot + bet)</code>, is the same division seen from the bettor's side: the fold rate a
+pure bluff of that size needs to break even, <b>25.0%</b> here. The two always sum to 100%,
+because a hand either continues or it does not.</p>
+
+<h2>Implied odds</h2>
+<p>A draw with real equity below what the pot alone justifies can still be a call if enough extra
+money is expected to go in on later streets when it hits. The standard assumption: nothing more is
+lost when the draw misses, so breaking even needs
+<code>equity x (pot + 2 x bet + I) = bet</code>, where <code>I</code> is the extra amount won on
+average when the draw arrives. Solving for it: <code>I = bet / equity - (pot + 2 x bet)</code>, and
+never less than zero, because a hand with enough equity already needs nothing more.</p>
+
+<h2>Worked example</h2>
+<p>Pot $100, bet $50: calling needs 25.0% equity. A draw
+worth only 20% by itself is short of that, so it needs implied odds:
+<code>I = 50 / 0.20 - (100 + 2x50) = 250 - 200 = $50</code> more, on average, from later streets to
+break even. Hold a draw that can only get looked up for one more small bet on a scary river, and a
+call here is a mistake even though the raw numbers look close; hold one behind a stack both
+players are willing to commit, and the extra $50 is easy to find.</p>
+
+<section class="faq"><h2>Questions</h2><h3>What counts as the pot here?</h3><p>The pot before the bet: what was already there when your opponent bet. The calculator adds the bet to it for you when it works out what a call is really risking to win.</p><h3>What is minimum defence frequency?</h3><p>The share of a range that has to continue (call or raise) against a bet so that betting with nothing at all cannot show an automatic profit. It only depends on the bet size relative to the pot, never on the actual cards.</p><h3>What is alpha?</h3><p>The fold rate a bluff needs to break even: bet divided by the pot plus the bet. It is the same two numbers as minimum defence frequency, looked at from the bettor's side (alpha + minimum defence frequency always add to 100%).</p><h3>What are implied odds?</h3><p>How much more, on average, a call needs to win later in the hand when a drawing hand not currently worth the price still hits often enough to pay for the streets still to come.</p></section>
+
+<p class="next">Next: turn a number of outs into your real equity on the
+<a href="/poker-odds-calculator">poker odds calculator</a>, work out an exact $EV near the money in
+a tournament on the <a href="/icm-calculator">ICM calculator</a>, or take the spot to the
+<a href="/course">trainer</a>, which grades a bet size in a real hand, not just the arithmetic
+that follows it.</p>
+
+</main>
+<footer class="sitefoot"><div class="in">
+  <!-- The real pages only. This footer used to list the Omaha tool pages,
+       the PLO course and the training guide, which are the pages whose
+       entrances are deliberately hidden while their content is Omaha: a
+       hidden entrance with a live footer link is not hidden. -->
+  <a href="/">Hold'em trainer</a> &middot;
+  <a href="/course">Play against the bots</a> &middot;
+  <a href="/course">Trainer</a> &middot;
+  <a href="/holdem-starting-hands">Hold'em starting hands</a> &middot;
+  <a href="/holdem-preflop-ranges">Hold'em preflop ranges</a> &middot;
+  <a href="/holdem-equity-calculator">Hold'em equity calculator</a> &middot;
+  <a href="/poker-odds-calculator">Poker odds calculator</a> &middot;
+  <a href="/pot-odds-calculator">Pot odds calculator</a> &middot;
+  <a href="/poker-variance-calculator">Poker variance calculator</a> &middot;
+  <a href="/icm-calculator">ICM calculator</a> &middot;
+  <a href="/poker-hand-rankings">Poker hand rankings</a> &middot;
+  <a href="/support">Support</a> &middot;
+  <a href="/terms">Terms</a> &middot;
+  <a href="/privacy">Privacy</a>
+</div></footer>
+<script src="/static/equity-local.js"></script>
+<script src="/static/tools.js?v=0" defer></script>
+<script defer src="/static/monetise.js"></script>
+</body>
+</html>

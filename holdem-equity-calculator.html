@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hold&#x27;em equity calculator · HoldemStudy</title>
+<meta name="description" content="Texas hold&#x27;em equity for a hand against another hand or against a whole range, preflop through the river. Cards are picked by clicking, and every answer is exact.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://holdemstudy.com/holdem-equity-calculator">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HoldemStudy">
+<meta property="og:title" content="Hold&#x27;em equity calculator">
+<meta property="og:description" content="Texas hold&#x27;em equity for a hand against another hand or against a whole range, preflop through the river. Cards are picked by clicking, and every answer is exact.">
+<meta property="og:url" content="https://holdemstudy.com/holdem-equity-calculator">
+<meta property="og:image" content="/static/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="HoldemStudy, a no-limit Texas hold'em trainer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hold&#x27;em equity calculator">
+<meta name="twitter:description" content="Texas hold&#x27;em equity for a hand against another hand or against a whole range, preflop through the river. Cards are picked by clicking, and every answer is exact.">
+<meta name="twitter:image" content="/static/og.png">
+<meta name="twitter:image:alt" content="HoldemStudy, a no-limit Texas hold'em trainer">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1310" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;650;700;800&display=swap" media="print" onload="this.media='all';this.onload=null">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;650;700;800&display=swap"></noscript>
+<script>(function(){try{var t=localStorage.getItem("osCourseTheme");
+if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="stylesheet" href="/static/tools.css?v=0">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Hold'em equity calculator", "url": "https://holdemstudy.com/holdem-equity-calculator", "description": "Texas hold'em equity for a hand against another hand or a whole range, preflop through the river, exact throughout.", "applicationCategory": "GameApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "publisher": {"@type": "Organization", "name": "HoldemStudy", "url": "https://holdemstudy.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "HoldemStudy", "item": "https://holdemstudy.com/"}, {"@type": "ListItem", "position": 2, "name": "Equity calculator", "item": "https://holdemstudy.com/holdem-equity-calculator"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I type the cards?", "acceptedAnswer": {"@type": "Answer", "text": "No. Every card is picked by tapping it in the picker; there is no card notation to type or read out of this page's prose."}}, {"@type": "Question", "name": "Is the answer exact, or sampled?", "acceptedAnswer": {"@type": "Answer", "text": "Exact, always. A hold'em hand is two cards, so even a hand against the site's widest built range, on a flop, is at most a few hundred thousand runouts, which this calculator enumerates completely rather than sampling. The result always says so, and states the number of runouts it dealt."}}, {"@type": "Question", "name": "What does a range option mean?", "acceptedAnswer": {"@type": "Answer", "text": "Each one is a non-fold action from the preflop ranges page: pick 'Cutoff opens: raise' and the villain is every combo that seat opens, weighted the way the range itself weights them."}}, {"@type": "Question", "name": "Can I compare more than two hands?", "acceptedAnswer": {"@type": "Answer", "text": "Not yet. This calculator answers hero against one villain hand or range at a time."}}]}]</script>
+</head>
+<body data-tool="holdem-equity-calculator">
+<header class="sitehead">
+  <div class="in">
+    <a href="/" class="brand">Holdem<span>Study</span></a>
+    <nav class="headnav" aria-label="Site">
+      <a class="hlink" href="/holdem-starting-hands">Starting hands</a>
+      <a class="hlink" href="/holdem-preflop-ranges">Preflop ranges</a>
+      <a class="hlink" href="/holdem-equity-calculator" aria-current="page">Equity calculator</a>
+      <div class="hdrop"><button type="button" class="hlink" aria-haspopup="true" aria-expanded="false">More tools</button><div class="hmenu" role="menu"><a href="/poker-odds-calculator">Poker odds calculator</a><a href="/pot-odds-calculator">Pot odds calculator</a><a href="/poker-variance-calculator">Variance calculator</a><a href="/icm-calculator">ICM calculator</a><a href="/poker-hand-rankings">Hand rankings</a></div></div>
+      <a class="hlink solid" href="/">Open the trainer</a>
+      <button id="theme-toggle" type="button" aria-label="Switch between light and dark" title="Light or dark">&#9789;</button>
+    </nav>
+  </div>
+</header>
+<main>
+
+<p class="crumb"><a href="/">HoldemStudy</a> · Tools</p>
+<h1>Hold'em equity calculator</h1>
+<p class="lede">A hand against another hand, or against a whole range, before the flop or on
+any flop, turn or river. Every card is picked by tapping it, not typed, and every answer is
+exact: with only two hole cards a piece, hold'em never needs to guess with a sample.</p>
+
+<section class="tool" id="calc" aria-labelledby="calc-h">
+  <h2 class="toolh" id="calc-h">Equity calculator</h2>
+  <p class="toolsub">Tap a target below, then tap cards in the picker to fill it.</p>
+
+  <div class="eqside active" id="hc-hero" data-target="hero">
+    <div class="ptitle"><span>Hero's hand</span>
+      <span><button type="button" data-act="hero-random">Random</button>
+      <button type="button" data-act="hero-clear">Clear</button></span></div>
+    <div class="slots" id="hc-hero-slots"></div>
+  </div>
+
+  <div class="eqside" id="hc-villain" data-target="villain">
+    <div class="ptitle"><span>Villain</span>
+      <span><button type="button" data-act="villain-clear">Clear</button></span></div>
+    <div class="eqmode seg" role="group" aria-label="Villain type">
+      <button type="button" class="ghost sel" data-mode="hand" aria-pressed="true">A hand</button>
+      <button type="button" class="ghost" data-mode="range" aria-pressed="false">A range</button>
+      <button type="button" class="ghost" data-mode="random" aria-pressed="false">Any two cards</button>
+    </div>
+    <div class="eqhandpick" id="hc-villain-hand">
+      <div class="slots" id="hc-villain-slots"></div>
+    </div>
+    <div class="eqrangepick" id="hc-villain-range">
+      <select id="hc-range-select" aria-label="Villain's range"><option value="rfi_utg.raise">Under the gun opens: raise (228 combos)</option><option value="rfi_hj.raise">Hijack opens: raise (288 combos)</option><option value="rfi_co.raise">Cutoff opens: raise (368 combos)</option><option value="rfi_btn.raise">Button opens: raise (582 combos)</option><option value="rfi_sb.raise">Small blind opens: raise (594 combos)</option><option value="vs_open_hj_vs_utg.3bet">Hijack facing an open from under the gun: 3-bet (76 combos)</option><option value="vs_open_hj_vs_utg.call">Hijack facing an open from under the gun: call (74 combos)</option><option value="vs_open_co_vs_utg.3bet">Cutoff facing an open from under the gun: 3-bet (88 combos)</option><option value="vs_open_co_vs_utg.call">Cutoff facing an open from under the gun: call (88 combos)</option><option value="vs_open_co_vs_hj.3bet">Cutoff facing an open from the hijack: 3-bet (100 combos)</option><option value="vs_open_co_vs_hj.call">Cutoff facing an open from the hijack: call (96 combos)</option><option value="vs_open_btn_vs_utg.3bet">Button facing an open from under the gun: 3-bet (100 combos)</option><option value="vs_open_btn_vs_utg.call">Button facing an open from under the gun: call (112 combos)</option><option value="vs_open_btn_vs_hj.3bet">Button facing an open from the hijack: 3-bet (128 combos)</option><option value="vs_open_btn_vs_hj.call">Button facing an open from the hijack: call (100 combos)</option><option value="vs_open_btn_vs_co.3bet">Button facing an open from the cutoff: 3-bet (156 combos)</option><option value="vs_open_btn_vs_co.call">Button facing an open from the cutoff: call (72 combos)</option><option value="vs_open_sb_vs_utg.3bet">Small blind facing an open from under the gun: 3-bet (76 combos)</option><option value="vs_open_sb_vs_utg.call">Small blind facing an open from under the gun: call (18 combos)</option><option value="vs_open_sb_vs_hj.3bet">Small blind facing an open from the hijack: 3-bet (88 combos)</option><option value="vs_open_sb_vs_hj.call">Small blind facing an open from the hijack: call (20 combos)</option><option value="vs_open_sb_vs_co.3bet">Small blind facing an open from the cutoff: 3-bet (114 combos)</option><option value="vs_open_sb_vs_co.call">Small blind facing an open from the cutoff: call (28 combos)</option><option value="vs_open_sb_vs_btn.3bet">Small blind facing an open from the button: 3-bet (148 combos)</option><option value="vs_open_sb_vs_btn.call">Small blind facing an open from the button: call (40 combos)</option><option value="vs_open_bb_vs_utg.3bet">Big blind facing an open from under the gun: 3-bet (88 combos)</option><option value="vs_open_bb_vs_utg.call">Big blind facing an open from under the gun: call (328 combos)</option><option value="vs_open_bb_vs_hj.3bet">Big blind facing an open from the hijack: 3-bet (100 combos)</option><option value="vs_open_bb_vs_hj.call">Big blind facing an open from the hijack: call (368 combos)</option><option value="vs_open_bb_vs_co.3bet">Big blind facing an open from the cutoff: 3-bet (136 combos)</option><option value="vs_open_bb_vs_co.call">Big blind facing an open from the cutoff: call (398 combos)</option><option value="vs_open_bb_vs_btn.3bet">Big blind facing an open from the button: 3-bet (156 combos)</option><option value="vs_open_bb_vs_btn.call">Big blind facing an open from the button: call (478 combos)</option><option value="vs_open_bb_vs_sb.3bet">Big blind facing an open from the small blind: 3-bet (166 combos)</option><option value="vs_open_bb_vs_sb.call">Big blind facing an open from the small blind: call (608 combos)</option><option value="vs_3bet_utg_vs_hj.4bet">Under the gun opens, the hijack 3-bets: 4-bet (34 combos)</option><option value="vs_3bet_utg_vs_hj.call">Under the gun opens, the hijack 3-bets: call (46 combos)</option><option value="vs_3bet_utg_vs_co.4bet">Under the gun opens, the cutoff 3-bets: 4-bet (34 combos)</option><option value="vs_3bet_utg_vs_co.call">Under the gun opens, the cutoff 3-bets: call (46 combos)</option><option value="vs_3bet_utg_vs_btn.4bet">Under the gun opens, the button 3-bets: 4-bet (34 combos)</option><option value="vs_3bet_utg_vs_btn.call">Under the gun opens, the button 3-bets: call (50 combos)</option><option value="vs_3bet_utg_vs_sb.4bet">Under the gun opens, the small blind 3-bets: 4-bet (34 combos)</option><option value="vs_3bet_utg_vs_sb.call">Under the gun opens, the small blind 3-bets: call (46 combos)</option><option value="vs_3bet_utg_vs_bb.4bet">Under the gun opens, the big blind 3-bets: 4-bet (34 combos)</option><option value="vs_3bet_utg_vs_bb.call">Under the gun opens, the big blind 3-bets: call (46 combos)</option><option value="vs_3bet_hj_vs_co.4bet">Hijack opens, the cutoff 3-bets: 4-bet (38 combos)</option><option value="vs_3bet_hj_vs_co.call">Hijack opens, the cutoff 3-bets: call (66 combos)</option><option value="vs_3bet_hj_vs_btn.4bet">Hijack opens, the button 3-bets: 4-bet (38 combos)</option><option value="vs_3bet_hj_vs_btn.call">Hijack opens, the button 3-bets: call (80 combos)</option><option value="vs_3bet_hj_vs_sb.4bet">Hijack opens, the small blind 3-bets: 4-bet (38 combos)</option><option value="vs_3bet_hj_vs_sb.call">Hijack opens, the small blind 3-bets: call (62 combos)</option><option value="vs_3bet_hj_vs_bb.4bet">Hijack opens, the big blind 3-bets: 4-bet (38 combos)</option><option value="vs_3bet_hj_vs_bb.call">Hijack opens, the big blind 3-bets: call (66 combos)</option><option value="vs_3bet_co_vs_btn.4bet">Cutoff opens, the button 3-bets: 4-bet (46 combos)</option><option value="vs_3bet_co_vs_btn.call">Cutoff opens, the button 3-bets: call (116 combos)</option><option value="vs_3bet_co_vs_sb.4bet">Cutoff opens, the small blind 3-bets: 4-bet (46 combos)</option><option value="vs_3bet_co_vs_sb.call">Cutoff opens, the small blind 3-bets: call (96 combos)</option><option value="vs_3bet_co_vs_bb.4bet">Cutoff opens, the big blind 3-bets: 4-bet (46 combos)</option><option value="vs_3bet_co_vs_bb.call">Cutoff opens, the big blind 3-bets: call (112 combos)</option><option value="vs_3bet_btn_vs_sb.4bet">Button opens, the small blind 3-bets: 4-bet (50 combos)</option><option value="vs_3bet_btn_vs_sb.call">Button opens, the small blind 3-bets: call (202 combos)</option><option value="vs_3bet_btn_vs_bb.4bet">Button opens, the big blind 3-bets: 4-bet (50 combos)</option><option value="vs_3bet_btn_vs_bb.call">Button opens, the big blind 3-bets: call (202 combos)</option><option value="vs_3bet_sb_vs_bb.4bet">Small blind opens, the big blind 3-bets: 4-bet (50 combos)</option><option value="vs_3bet_sb_vs_bb.call">Small blind opens, the big blind 3-bets: call (214 combos)</option><option value="vs_3bet_co_vs_hj.4bet">Cutoff calls an open, then faces a squeeze: 4-bet (6 combos)</option><option value="vs_3bet_co_vs_hj.call">Cutoff calls an open, then faces a squeeze: call (20 combos)</option><option value="vs_3bet_btn_vs_hj.4bet">Button calls an open, then faces a squeeze: 4-bet (6 combos)</option><option value="vs_3bet_btn_vs_hj.call">Button calls an open, then faces a squeeze: call (28 combos)</option><option value="vs_3bet_sb_vs_hj.4bet">Small blind calls an open, then faces a squeeze: 4-bet (4 combos)</option><option value="vs_3bet_sb_vs_hj.call">Small blind calls an open, then faces a squeeze: call (6 combos)</option><option value="vs_4bet_utg_vs_hj.5bet">Under the gun opens, faces a 3-bet and a 4-bet behind it: all in (20.3 combos)</option><option value="vs_4bet_utg_vs_hj.call">Under the gun opens, faces a 3-bet and a 4-bet behind it: call (135.7 combos)</option><option value="vs_4bet_hj_vs_utg.5bet">Hijack 3-bets, then faces a 4-bet: all in (20.3 combos)</option><option value="vs_4bet_hj_vs_utg.call">Hijack 3-bets, then faces a 4-bet: call (19.7 combos)</option><option value="vs_4bet_co_vs_utg.5bet">Cutoff 3-bets, then faces a 4-bet: all in (20.3 combos)</option><option value="vs_4bet_co_vs_utg.call">Cutoff 3-bets, then faces a 4-bet: call (31.7 combos)</option><option value="vs_4bet_btn_vs_utg.5bet">Button 3-bets, then faces a 4-bet: all in (20.3 combos)</option><option value="vs_4bet_btn_vs_utg.call">Button 3-bets, then faces a 4-bet: call (43.7 combos)</option><option value="vs_4bet_sb_vs_utg.5bet">Small blind 3-bets, then faces a 4-bet: all in (20.3 combos)</option><option value="vs_4bet_sb_vs_utg.call">Small blind 3-bets, then faces a 4-bet: call (43.7 combos)</option><option value="vs_4bet_bb_vs_utg.5bet">Big blind 3-bets, then faces a 4-bet: all in (20.3 combos)</option><option value="vs_4bet_bb_vs_utg.call">Big blind 3-bets, then faces a 4-bet: call (53.7 combos)</option></select>
+    </div>
+    <p class="note" id="hc-random-note" hidden>Villain is dealt uniformly from every
+    remaining two-card combination that does not share a card with hero or the board.</p>
+  </div>
+
+  <div class="eqboard" id="hc-board" data-target="board">
+    <div class="ptitle">Board, preflop if empty</div>
+    <div class="slots" id="hc-board-slots"></div>
+  </div>
+
+  <p class="pickhint" id="hc-hint">Picking cards for hero's hand.</p>
+  <div class="picker" id="hc-picker" role="group" aria-label="Pick a card"></div>
+
+  <div class="row" style="margin-top:10px">
+    <button class="btn" type="button" id="hc-go">Calculate</button>
+    <button type="button" class="ghost" id="hc-clearall">Clear all</button>
+  </div>
+
+  <div class="result" id="hc-result" aria-live="polite"><div class="eqrows"><div class="eqrow"><span class="hand"><span class="pc c sm" data-rank="A" data-pip="♣" role="img" aria-label="Ace of clubs"></span><span class="pc d sm" data-rank="A" data-pip="♦" role="img" aria-label="Ace of diamonds"></span></span><span></span><div><div class="eq">81.95%</div><div class="wt">win 81.71% &middot; tie 0.46%</div></div><div class="bar"><i style="width:81.95%"></i></div></div><div class="eqrow"><span class="hand"><span class="pc c sm" data-rank="K" data-pip="♣" role="img" aria-label="King of clubs"></span><span class="pc h sm" data-rank="K" data-pip="♥" role="img" aria-label="King of hearts"></span></span><span></span><div><div class="eq">18.05%</div><div class="wt">win 17.82% &middot; tie 0.46%</div></div><div class="bar"><i style="width:18.05%"></i></div></div></div><p class="fine">Exact: every one of the 1,712,304 possible boards dealt once. Nothing is sampled: two hole cards keep every street inside this calculator's exact reach.</p></div>
+  <noscript><p class="note">The calculator needs JavaScript. The example above, aces against
+  kings before the flop, was computed by it.</p></noscript>
+</section>
+
+<h2>How to read the result</h2>
+<p><b>Equity</b> is a hand's share of the pot if all the money went in now and the rest of the
+board was dealt: a win counts as the whole pot and a split as a share of it, so hero's and
+villain's equities add to 100%. <b>Win</b> is how often the hand takes the pot outright and
+<b>tie</b> how often it splits.</p>
+
+<h2>Why hold'em never needs to sample</h2>
+<p>A hold'em hand is two cards. Before the flop, hand against hand is
+1,712,304 boards, C(48,5): affordable once, offline, and this calculator reads
+the answer from that table rather than dealing it out again. On a flop the remaining deal is
+C(45,2) = 990 runouts, on a turn C(44,1) = 44 and on the river there is exactly one. Even hero
+against this site's widest built range on a flop is under a million evaluations, which this
+calculator runs in under a second. Nothing here is ever a Monte Carlo estimate with a stated
+error bar, because nothing here is big enough to need one.</p>
+
+<h2>Where these numbers come from</h2>
+<p>The evaluator is this site's own (plo/holdem_equity.py), checked against a second,
+independent implementation (plo/pycards.py) on random deals, and against two well-known
+numbers: aces against kings is about 81.9% before the flop, and ace-king suited against queens
+is about 46%. Both hold on this calculator. The range option list comes straight from the
+<a href="/holdem-preflop-ranges">preflop ranges</a> page: the same 44 built ranges, each
+non-fold action offered on its own.</p>
+
+<section class="faq"><h2>Questions</h2><h3>Do I type the cards?</h3><p>No. Every card is picked by tapping it in the picker; there is no card notation to type or read out of this page's prose.</p><h3>Is the answer exact, or sampled?</h3><p>Exact, always. A hold'em hand is two cards, so even a hand against the site's widest built range, on a flop, is at most a few hundred thousand runouts, which this calculator enumerates completely rather than sampling. The result always says so, and states the number of runouts it dealt.</p><h3>What does a range option mean?</h3><p>Each one is a non-fold action from the <a href="/holdem-preflop-ranges">preflop ranges</a> page: pick 'Cutoff opens: raise' and the villain is every combo that seat opens, weighted the way the range itself weights them.</p><h3>Can I compare more than two hands?</h3><p>Not yet. This calculator answers hero against one villain hand or range at a time.</p></section>
+
+<p class="next">Next: see the seat-by-seat charts these ranges come from on
+<a href="/holdem-preflop-ranges">preflop ranges</a>, look up any of the 169 hands on
+<a href="/holdem-starting-hands">hold'em starting hands</a>, or play the spot out against the
+bots in the <a href="/course">trainer</a>.</p>
+
+</main>
+<footer class="sitefoot"><div class="in">
+  <!-- The real pages only. This footer used to list the Omaha tool pages,
+       the PLO course and the training guide, which are the pages whose
+       entrances are deliberately hidden while their content is Omaha: a
+       hidden entrance with a live footer link is not hidden. -->
+  <a href="/">Hold'em trainer</a> &middot;
+  <a href="/course">Play against the bots</a> &middot;
+  <a href="/course">Trainer</a> &middot;
+  <a href="/holdem-starting-hands">Hold'em starting hands</a> &middot;
+  <a href="/holdem-preflop-ranges">Hold'em preflop ranges</a> &middot;
+  <a href="/holdem-equity-calculator">Hold'em equity calculator</a> &middot;
+  <a href="/poker-odds-calculator">Poker odds calculator</a> &middot;
+  <a href="/pot-odds-calculator">Pot odds calculator</a> &middot;
+  <a href="/poker-variance-calculator">Poker variance calculator</a> &middot;
+  <a href="/icm-calculator">ICM calculator</a> &middot;
+  <a href="/poker-hand-rankings">Poker hand rankings</a> &middot;
+  <a href="/support">Support</a> &middot;
+  <a href="/terms">Terms</a> &middot;
+  <a href="/privacy">Privacy</a>
+</div></footer>
+<script src="/static/equity-local.js"></script>
+<script src="/static/tools.js?v=0" defer></script>
+<script defer src="/static/monetise.js"></script>
+</body>
+</html>
