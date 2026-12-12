@@ -1,5 +1,5 @@
 const __SEO = {path: location.pathname.replace(/\.html$/, "").replace(/\/$/, ""), title: document.title};
-const GUIDE_OF = {};
+const GUIDE_OF = {"price-size-sets-alpha-break-even-bluff": ["/minimum-defense-frequency", "Minimum Defense Frequency (MDF): Chart & Formula"], "minimum-defence-frequency-how-much-are-obliged-defend": ["/minimum-defense-frequency", "Minimum Defense Frequency (MDF): Chart & Formula"], "catching-bluffs-defence-frequency-against-each-size": ["/minimum-defense-frequency", "Minimum Defense Frequency (MDF): Chart & Formula"], "pot-odds-and-the-price-of-a-call": ["/minimum-defense-frequency", "Minimum Defense Frequency (MDF): Chart & Formula"], "small-and-medium-pairs-the-set-mine": ["/set-mining", "Set Mining in Poker: Odds, Math and When It Pays"], "small-pairs-truth-about-set-mining": ["/set-mining", "Set Mining in Poker: Odds, Math and When It Pays"], "sets-the-hand-that-pays-for-the-pairs": ["/set-mining", "Set Mining in Poker: Odds, Math and When It Pays"]};
 
 "use strict";
 /* ---------- tiny helpers ---------- */

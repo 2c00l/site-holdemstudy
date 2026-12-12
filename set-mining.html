@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set Mining in Poker: Odds, Math and When It Pays · HoldemStudy</title>
+<meta name="description" content="Set mining explained with exact numbers: how often a pocket pair flops a set, the 7.5x break-even, how deep stacks must be, and when small pairs should raise.">
+<link rel="canonical" href="https://holdemstudy.com/set-mining">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Set Mining in Poker: Odds, Math and When It Pays">
+<meta property="og:description" content="Set mining explained with exact numbers: how often a pocket pair flops a set, the 7.5x break-even, how deep stacks must be, and when small pairs should raise.">
+<meta property="og:url" content="https://holdemstudy.com/set-mining">
+<meta property="og:image" content="https://holdemstudy.com/static/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Set Mining in Poker: Odds, Math and When It Pays", "description": "Set mining explained with exact numbers: how often a pocket pair flops a set, the 7.5x break-even, how deep stacks must be, and when small pairs should raise.", "url": "https://holdemstudy.com/set-mining", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "inLanguage": "en-GB", "image": "https://holdemstudy.com/static/og.png", "author": {"@type": "Organization", "name": "HoldemStudy", "url": "https://holdemstudy.com/"}, "publisher": {"@type": "Organization", "name": "HoldemStudy", "url": "https://holdemstudy.com/", "logo": {"@type": "ImageObject", "url": "https://holdemstudy.com/static/apple-touch-icon.png"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "HoldemStudy", "item": "https://holdemstudy.com/"}, {"@type": "ListItem", "position": 2, "name": "Set mining", "item": "https://holdemstudy.com/set-mining"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What are the odds of flopping a set?", "acceptedAnswer": {"@type": "Answer", "text": "With a pocket pair you flop a set or better on 2,304 of 19,600 flops, which is 11.76%, about 7.5 to 1 against or one flop in eight and a half."}}, {"@type": "Question", "name": "How much do you need behind to set mine?", "acceptedAnswer": {"@type": "Answer", "text": "On average, a set must win about 7.5 times your call to break even before rake and other factors. The common rule of thumb is 15 to 20 times the call in the effective stack, so that the money is there to be won when you hit."}}, {"@type": "Question", "name": "Is set mining profitable?", "acceptedAnswer": {"@type": "Answer", "text": "Only when the call is cheap, the stacks are deep and your opponent will pay off a set. At 100 big blinds against a player who opens and continues with strong hands, it can be. Against short stacks or players who fold easily, it usually is not."}}, {"@type": "Question", "name": "Should you always just call with small pairs?", "acceptedAnswer": {"@type": "Answer", "text": "No. When the action folds to you in late position, small pairs are usually ahead of the hands left to act and should raise. Set mining applies when someone has already shown strength."}}]}</script>
+<style>
+:root{--paper:#f6f3ec;--surface:#fffdf9;--ink:#15191c;--muted:#6b7680;--line:#e2dcd0;--felt:#0e5c41;--felt-ink:#0a4831;--felt-wash:#e6f1ec}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.65 Inter,system-ui,sans-serif}
+a{color:var(--felt)}.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.logo{font:700 21px Fraunces,Georgia,serif;color:var(--ink);text-decoration:none;display:flex;gap:9px;align-items:center}.logo img{width:28px;height:28px}
+nav a{margin-left:18px;text-decoration:none;color:var(--ink);font-weight:500}
+.crumbs{font-size:14px;color:var(--muted)}.crumbs a{color:var(--muted)}
+h1{font:700 clamp(30px,4.4vw,44px)/1.12 Fraunces,Georgia,serif;margin:10px 0 16px}
+h2{font:700 26px/1.25 Fraunces,Georgia,serif;margin:36px 0 10px}h3{font:600 19px/1.35 Fraunces,Georgia,serif;margin:22px 0 6px}
+code{background:var(--felt-wash);padding:1px 5px;border-radius:4px;font-size:.92em}
+.tscroll{overflow-x:auto;margin:16px 0;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{background:#efeadf;font-weight:600}
+.g-always{background:#0e5c41;color:#fff;font-weight:600}.g-raise{background:#7fbf9f}.g-call{background:#f1d58a}.g-fold{background:#efe9e2;color:#8a8f94}
+.toc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 20px;margin:20px 0}.toc ol{margin:6px 0 0;padding-left:20px}
+ul li,ol li{margin:5px 0}h2[id]{scroll-margin-top:16px}
+.next{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:36px 0}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:24px 0 40px;color:var(--muted);font-size:14px}footer a{color:var(--muted);margin-right:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="logo" href="/"><img src="/static/icon.svg" alt="">HoldemStudy</a>
+<nav><a href="/course">Course</a><a href="/holdem-equity-calculator">Equity calculator</a></nav></header>
+<p class="crumbs"><a href="/">Home</a> › Set mining</p>
+<main>
+<h1>Set mining in poker: the odds, the maths and when it pays</h1>
+<p>Set mining means calling with a small or medium pocket pair mainly to flop three of a kind and win a big pot. It is one of the most repeated ideas in no-limit hold'em, and one of the most often misapplied. This guide puts exact numbers on it: how often the set comes, what it must win when it does, and how deep the stacks need to be. Each section links to the full interactive lesson in the <a href="/course">free HoldemStudy course</a>.</p>
+
+<nav class="toc" aria-label="Contents"><b>In this guide</b><ol>
+<li><a href="#odds">How often you flop a set</a></li>
+<li><a href="#breakeven">The set-mining break-even</a></li>
+<li><a href="#depth">How deep the stacks must be</a></li>
+<li><a href="#three">The three conditions</a></li>
+<li><a href="#miss">The other 88%</a></li>
+<li><a href="#raise">When a small pair should raise instead</a></li>
+<li><a href="#faq">Set mining questions</a></li>
+</ol></nav>
+
+<h2 id="odds">How often you flop a set</h2>
+<p>Hold <code>5c 5d</code>. Two fives are left among the 50 unseen cards. Flops with neither of them: C(48,3) = 17,296 of the 19,600 possible flops. So <b>2,304 flops, 11.76%, give you a set or better</b>. That is 7.5 to 1 against, or about one flop in eight and a half.</p>
+<p>Some charts print 12.00%. The extra 48 flops are trips on the board, such as three kings, which give you a full house without your card appearing. You are not calling for those, so 11.76% is the honest number.</p>
+
+<h2 id="breakeven">The set-mining break-even</h2>
+<p>Count only the set. Call C, lose it on 88.24% of flops, and win W on 11.76%. The call breaks even when 0.1176 &times; W = 0.8824 &times; C, so <b>a set must win about 7.5 times your call</b> on average. The odds against are the multiple you need.</p>
+<p>Worked example: the cutoff opens to 2.5 big blinds and you call on the button with 100bb stacks, and the blinds fold. A hit must be worth 7.5 &times; 2.5 = 18.77bb of profit. 4.0bb is already in the middle (the opener's 2.5 and the blinds' 1.5), so <b>he must pay about 14.77bb more after the flop, on average, every time you hit</b>.</p>
+<p>The popular "15 to 20 times the call behind" rule is a simplification of this arithmetic. It is close enough to be useful: if the money is not there, the hand is not playable. <a href="/course/small-pairs-truth-about-set-mining">Lesson: small pairs and the truth about set mining</a>.</p>
+
+<h2 id="depth">How deep the stacks must be</h2>
+<p>Same spot, a 2.5bb call into a flop pot of 6.5bb, at different starting stacks:</p>
+<div class="tscroll"><table><thead><tr><th>Starting stacks</th><th>Behind at the flop</th><th>Flop SPR</th><th>Share of his stack a set must win</th></tr></thead><tbody>
+<tr><td>20bb</td><td>17.5</td><td>2.7</td><td>84.4%</td></tr>
+<tr><td>25bb</td><td>22.5</td><td>3.5</td><td>65.6%</td></tr>
+<tr><td>40bb</td><td>37.5</td><td>5.8</td><td>39.4%</td></tr>
+<tr><td>60bb</td><td>57.5</td><td>8.8</td><td>25.7%</td></tr>
+<tr><td>100bb</td><td>97.5</td><td>15.0</td><td>15.1%</td></tr>
+<tr><td>200bb</td><td>197.5</td><td>30.4</td><td>7.5%</td></tr>
+</tbody></table></div>
+<p>At 100bb a set has to collect about one bet's worth of what he has left. At 20bb it has to collect 84% of his stack every single time, which no honest study can promise. The arithmetic leaves out three things. Sometimes the pair wins without a set, which helps. Sometimes the set loses to a straight, a flush or a bigger set, which hurts. And the rake hurts. Read 7.5 times the call as a floor. The <a href="/course/your-preflop-size-builds-the-spr">stack-to-pot ratio lessons</a> go further.</p>
+
+<h2 id="three">The three conditions</h2>
+<p>Set mining needs all three of these, and each can fail on its own:</p>
+<ol>
+<li><b>The price to see the flop must be small.</b> You miss about seven and a half times for every hit.</li>
+<li><b>The stacks must be deep enough.</b> A set wins nothing if there is no money behind. Against a short stack a small pair is close to worthless.</li>
+<li><b>Someone must be willing to pay.</b> A set only makes money if somebody holds a hand they cannot fold. Against a player who folds to every bet, the one hit does not cover the misses.</li>
+</ol>
+<p><a href="/course/small-and-medium-pairs-the-set-mine">Lesson: small and medium pairs, the set mine</a>.</p>
+
+<h2 id="miss">The other 88%</h2>
+<p>A pocket pair is still just one pair on 71.84% of flops, and a bigger card usually lands beside it. Holding fives, 98.14% of flops bring at least one card higher than a five; holding sevens, 92.14% do. Holding tens, an overcard comes 69.47% of the time. Most players never count this half. A small pair that misses the flop is usually worth very little: <b>set or fold, mostly</b>.</p>
+
+<h2 id="raise">When a small pair should raise instead</h2>
+<p>Set mining describes how small pairs play <em>against strength</em>, not how they always play. The same two cards play two different ways:</p>
+<ul>
+<li><b>Folded to you on the button with <code>5c 5d</code>:</b> you are about 60% against a random hand, only the blinds are left, and you often win without a flop. <b>Raise.</b></li>
+<li><b>Under the gun opens and you hold <code>5c 5d</code> in the big blind:</b> you are behind almost all of his strong holdings, and an overcard flops nearly every time. You need a set to continue. <b>Call cheaply, or fold.</b></li>
+</ul>
+<p>Before the flop a pair of sevens is a 66.24% favourite against a random hand, which is why small pairs belong in opening ranges from late position. See the <a href="/holdem-preflop-ranges">preflop ranges</a> and the <a href="/holdem-starting-hands">starting hands chart</a>.</p>
+
+<h2 id="faq">Set mining questions</h2>
+<h3>What are the odds of flopping a set?</h3>
+<p>With a pocket pair you flop a set or better on 2,304 of 19,600 flops, which is 11.76%, about 7.5 to 1 against or one flop in eight and a half.</p>
+<h3>How much do you need behind to set mine?</h3>
+<p>On average, a set must win about 7.5 times your call to break even before rake and other factors. The common rule of thumb is 15 to 20 times the call in the effective stack, so that the money is there to be won when you hit.</p>
+<h3>Is set mining profitable?</h3>
+<p>Only when the call is cheap, the stacks are deep and your opponent will pay off a set. At 100 big blinds against a player who opens and continues with strong hands, it can be. Against short stacks or players who fold easily, it usually is not.</p>
+<h3>Should you always just call with small pairs?</h3>
+<p>No. When the action folds to you in late position, small pairs are usually ahead of the hands left to act and should raise. Set mining applies when someone has already shown strength.</p>
+
+</main>
+<footer><a href="/course">Course</a><a href="/minimum-defense-frequency">Minimum defense frequency</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/support">Contact</a>
+<p>&copy; HoldemStudy. Poker training for education. Play responsibly; 18+ only where gambling is legal.</p></footer>
+</div>
+</body>
+</html>

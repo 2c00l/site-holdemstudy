@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minimum Defense Frequency (MDF): Chart &amp; Formula · HoldemStudy</title>
+<meta name="description" content="Minimum defense frequency explained: the formula, a chart for every bet size, alpha and pot odds side by side, and a worked river bluff-catch counted combo by combo.">
+<link rel="canonical" href="https://holdemstudy.com/minimum-defense-frequency">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Minimum Defense Frequency (MDF): Chart &amp; Formula">
+<meta property="og:description" content="Minimum defense frequency explained: the formula, a chart for every bet size, alpha and pot odds side by side, and a worked river bluff-catch counted combo by combo.">
+<meta property="og:url" content="https://holdemstudy.com/minimum-defense-frequency">
+<meta property="og:image" content="https://holdemstudy.com/static/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Minimum Defense Frequency (MDF): Chart & Formula", "description": "Minimum defense frequency explained: the formula, a chart for every bet size, alpha and pot odds side by side, and a worked river bluff-catch counted combo by combo.", "url": "https://holdemstudy.com/minimum-defense-frequency", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "inLanguage": "en-GB", "image": "https://holdemstudy.com/static/og.png", "author": {"@type": "Organization", "name": "HoldemStudy", "url": "https://holdemstudy.com/"}, "publisher": {"@type": "Organization", "name": "HoldemStudy", "url": "https://holdemstudy.com/", "logo": {"@type": "ImageObject", "url": "https://holdemstudy.com/static/apple-touch-icon.png"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "HoldemStudy", "item": "https://holdemstudy.com/"}, {"@type": "ListItem", "position": 2, "name": "Minimum defense frequency", "item": "https://holdemstudy.com/minimum-defense-frequency"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the formula for minimum defense frequency?", "acceptedAnswer": {"@type": "Answer", "text": "MDF = pot / (pot + bet), where pot is the size of the pot before the bet. Against a pot-sized bet it is 50%; against half the pot it is 66.7%."}}, {"@type": "Question", "name": "What is the difference between MDF and pot odds?", "acceptedAnswer": {"@type": "Answer", "text": "MDF is the share of your range you must continue with so his bluffs do not profit automatically: pot / (pot + bet). Pot odds are the equity one call needs: bet / (pot + 2 \u00d7 bet). Against a pot-sized bet you must defend 50% of your range, but each call needs only 33.3% equity."}}, {"@type": "Question", "name": "What is alpha in poker?", "acceptedAnswer": {"@type": "Answer", "text": "Alpha is bet / (pot + bet): how often a pure bluff of that size must work to break even, and the most often you may fold against it. It equals 1 \u2212 MDF."}}, {"@type": "Question", "name": "Should you always defend at MDF?", "acceptedAnswer": {"@type": "Answer", "text": "No. MDF assumes your opponent bluffs at a balanced rate. Against players who rarely bluff, folding more is correct; against players who bluff too often, defend more. It is a floor against a balanced bettor, not a rule."}}, {"@type": "Question", "name": "Does a raise count towards MDF?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Continuing means calling or raising. A raise defends even harder, because it takes away his chance to realise his equity."}}]}</script>
+<style>
+:root{--paper:#f6f3ec;--surface:#fffdf9;--ink:#15191c;--muted:#6b7680;--line:#e2dcd0;--felt:#0e5c41;--felt-ink:#0a4831;--felt-wash:#e6f1ec}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.65 Inter,system-ui,sans-serif}
+a{color:var(--felt)}.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.logo{font:700 21px Fraunces,Georgia,serif;color:var(--ink);text-decoration:none;display:flex;gap:9px;align-items:center}.logo img{width:28px;height:28px}
+nav a{margin-left:18px;text-decoration:none;color:var(--ink);font-weight:500}
+.crumbs{font-size:14px;color:var(--muted)}.crumbs a{color:var(--muted)}
+h1{font:700 clamp(30px,4.4vw,44px)/1.12 Fraunces,Georgia,serif;margin:10px 0 16px}
+h2{font:700 26px/1.25 Fraunces,Georgia,serif;margin:36px 0 10px}h3{font:600 19px/1.35 Fraunces,Georgia,serif;margin:22px 0 6px}
+code{background:var(--felt-wash);padding:1px 5px;border-radius:4px;font-size:.92em}
+.tscroll{overflow-x:auto;margin:16px 0;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{background:#efeadf;font-weight:600}
+.g-always{background:#0e5c41;color:#fff;font-weight:600}.g-raise{background:#7fbf9f}.g-call{background:#f1d58a}.g-fold{background:#efe9e2;color:#8a8f94}
+.toc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 20px;margin:20px 0}.toc ol{margin:6px 0 0;padding-left:20px}
+ul li,ol li{margin:5px 0}h2[id]{scroll-margin-top:16px}
+.next{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:36px 0}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:24px 0 40px;color:var(--muted);font-size:14px}footer a{color:var(--muted);margin-right:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="logo" href="/"><img src="/static/icon.svg" alt="">HoldemStudy</a>
+<nav><a href="/course">Course</a><a href="/holdem-equity-calculator">Equity calculator</a></nav></header>
+<p class="crumbs"><a href="/">Home</a> › Minimum defense frequency</p>
+<main>
+<h1>Minimum defense frequency (MDF): the poker chart and formula</h1>
+<p>Fold too often and your opponent can bet any two cards at a profit. Minimum defense frequency (MDF, or minimum <em>defence</em> frequency in British English) is the share of your range you must keep playing to stop that. This guide derives it, gives the chart for every common bet size, and shows the two other numbers it is most often confused with. Each section links to the full interactive lesson in the <a href="/course">free HoldemStudy course</a>.</p>
+
+<nav class="toc" aria-label="Contents"><b>In this guide</b><ol>
+<li><a href="#formula">The MDF formula</a></li>
+<li><a href="#chart">MDF chart by bet size</a></li>
+<li><a href="#three">Three numbers people mix up</a></li>
+<li><a href="#combos">Turning a percentage into hands</a></li>
+<li><a href="#river">A river bluff-catch, counted</a></li>
+<li><a href="#limits">When MDF does not apply</a></li>
+<li><a href="#faq">MDF questions</a></li>
+</ol></nav>
+
+<h2 id="formula">The MDF formula</h2>
+<p>Your opponent bets B into a pot of P with a hand that cannot win at showdown. You fold a share f of the time. He wins P when you fold and loses B when you do not, so his bluff breaks even when f &times; P = (1 &minus; f) &times; B. Solving gives:</p>
+<ul>
+<li><b>Alpha</b>, the most you can fold: <b>B / (P + B)</b>. It is also how often his pure bluff has to work.</li>
+<li><b>Minimum defense frequency</b>, the least you must continue with: <b>P / (P + B)</b>, which is 1 &minus; alpha.</li>
+</ul>
+<p>Fold more than alpha and a hand that never wins at showdown still turns a profit against you. <a href="/course/minimum-defence-frequency-how-much-are-obliged-defend">Lesson: minimum defence frequency</a>.</p>
+
+<h2 id="chart">MDF chart by bet size</h2>
+<div class="tscroll"><table><thead><tr><th>Bet size</th><th>Alpha (bluff must work)</th><th>MDF (you continue with)</th><th>Pot odds (your call needs)</th></tr></thead><tbody>
+<tr><td>A third of the pot</td><td>25%</td><td>75%</td><td>20%</td></tr>
+<tr><td>Half the pot</td><td>33.3%</td><td>66.7%</td><td>25%</td></tr>
+<tr><td>Two thirds</td><td>40%</td><td>60%</td><td>28.6%</td></tr>
+<tr><td>Three quarters</td><td>42.9%</td><td>57.1%</td><td>30%</td></tr>
+<tr><td>Pot</td><td>50%</td><td>50%</td><td>33.3%</td></tr>
+<tr><td>1.5 times the pot</td><td>60%</td><td>40%</td><td>37.5%</td></tr>
+<tr><td>Twice the pot</td><td>66.7%</td><td>33.3%</td><td>40%</td></tr>
+</tbody></table></div>
+<p>The first two columns always add up to 100%: his bluff breaks even at exactly the point where your folding hits the ceiling. Small bets oblige you to defend more often, and that is the price the bettor pays for risking less.</p>
+
+<h2 id="three">Three numbers people mix up</h2>
+<p>Take a pot-sized bet, 100 into 100:</p>
+<ul>
+<li>His bluff has to work <b>50%</b> of the time: 100 / 200 (alpha).</li>
+<li>You have to keep <b>50%</b> of your range: the same division, read from your chair (MDF).</li>
+<li>Your call needs only <b>33.3%</b> equity: 100 / 300, because your own call joins the pot you can win (pot odds, B / (P + 2B)).</li>
+</ul>
+<p>The same asymmetry appears from the bettor's side. A half-pot bet asks the caller for 25% equity, but a half-pot bluff must work 33.3% of the time. The caller's chips join the pot he is playing for; the bluffer's chips only come back. <a href="/course/price-size-sets-alpha-break-even-bluff">Lesson: alpha and the break-even bluff</a>, and <a href="/course/pot-odds-and-the-price-of-a-call">pot odds and the price of a call</a>. To check any price, use the <a href="/pot-odds-calculator">pot odds calculator</a>.</p>
+
+<h2 id="combos">Turning a percentage into hands</h2>
+<p>A percentage of a range is a number of hands, and counting combinations is the only way the figure touches a real decision. Say 120 combinations of your range reach a flop:</p>
+<ul>
+<li>Against half the pot, keep two thirds: <b>80 combinations</b>.</li>
+<li>Against a pot-sized bet, keep half: <b>60 combinations</b>.</li>
+<li>Against 150 into 100, keep 40%: <b>48 combinations</b>.</li>
+</ul>
+<p>The count tells you how many hands to keep. Which ones is decided by how much of his betting range each hand beats, with <a href="/course/blockers-for-making-a-call">blockers</a> breaking ties.</p>
+
+<h2 id="river">A river bluff-catch, counted</h2>
+<p>The board is <code>Ah Qd 9s 6c 3h</code> and you hold <code>Kc Ks</code>, second pair behind the ace. He bets 100 into 100, so your call needs 33.3%.</p>
+<ul>
+<li><b>Hands that beat you:</b> AQ 9, A9 9, AK 6 (your kings leave only six), AJ 12, and sets of queens, nines or sixes at 3 each. That is 45 combinations.</li>
+<li><b>Bluffs you beat:</b> JT, T8, 87 and 54 suited at 4 each, and T9, J9 and 65 suited at 3 each. That is 25 combinations.</li>
+</ul>
+<p>You beat 25 of 70, which is 35.7% against a 33.3% price: a call, worth +7.1 chips (25/70 &times; 300 &minus; 100). Against an overbet of 150, the price rises to 37.5% and the same call loses 7.1 chips. His size decided it. The caveat: a bigger size often comes with more bluffs. Add 8 bluff combinations and you beat 33 of 78 (42.3%), and the call is back. Notice also that your kings cut AK from 12 combinations to 6. That is blockers at work. <a href="/course/catching-bluffs-defence-frequency-against-each-size">Lesson: catching bluffs</a>.</p>
+
+<h2 id="limits">When MDF does not apply</h2>
+<ul>
+<li><b>It assumes he can bluff.</b> If every hand he would bet beats you, folding everything costs nothing, and MDF says nothing.</li>
+<li><b>Continuing is not the same as calling.</b> A raise defends too, and harder.</li>
+<li><b>It ignores later streets.</b> A flop call buys one card and exposes you to two more bets, so the flop minimum is not a promise about the turn.</li>
+<li><b>It is a floor, not a target.</b> Your own equity often lifts you above it. A 12-out draw on the turn has 12/46 = 26.1%, which alone beats the 25% a half-pot bet asks.</li>
+</ul>
+<p>In practice, many players fold too often and bluff too rarely. The course covers exploiting that in <a href="/course/two-population-leaks-over-folding-under-bluffing">two population leaks</a>.</p>
+
+<h2 id="faq">MDF questions</h2>
+<h3>What is the formula for minimum defense frequency?</h3>
+<p>MDF = pot / (pot + bet), where pot is the size of the pot before the bet. Against a pot-sized bet it is 50%; against half the pot it is 66.7%.</p>
+<h3>What is the difference between MDF and pot odds?</h3>
+<p>MDF is the share of your range you must continue with so his bluffs do not profit automatically: pot / (pot + bet). Pot odds are the equity one call needs: bet / (pot + 2 &times; bet). Against a pot-sized bet you must defend 50% of your range, but each call needs only 33.3% equity.</p>
+<h3>What is alpha in poker?</h3>
+<p>Alpha is bet / (pot + bet): how often a pure bluff of that size must work to break even, and the most often you may fold against it. It equals 1 &minus; MDF.</p>
+<h3>Should you always defend at MDF?</h3>
+<p>No. MDF assumes your opponent bluffs at a balanced rate. Against players who rarely bluff, folding more is correct; against players who bluff too often, defend more. It is a floor against a balanced bettor, not a rule.</p>
+<h3>Does a raise count towards MDF?</h3>
+<p>Yes. Continuing means calling or raising. A raise defends even harder, because it takes away his chance to realise his equity.</p>
+
+</main>
+<footer><a href="/course">Course</a><a href="/set-mining">Set mining</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/support">Contact</a>
+<p>&copy; HoldemStudy. Poker training for education. Play responsibly; 18+ only where gambling is legal.</p></footer>
+</div>
+</body>
+</html>
